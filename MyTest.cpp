@@ -5,15 +5,19 @@
 
 void AMyTest::RandomTurn()
 {
-	float Random = FMath::RandRange(-180.0f, 180.0f);
-	SetActorRotation(FRotator(Random, Random, Random));
+	float RandomP = FMath::RandRange(-180.0f, 180.0f);
+	float RandomY = FMath::RandRange(-180.0f, 180.0f);
+	float RandomR = FMath::RandRange(-180.0f, 180.0f);
+	SetActorRotation(FRotator(RandomP, RandomY, RandomR));
 }
 
 
 void AMyTest::RandomMove()
 {
-	float Random = FMath::Rand();
-	SetActorLocation(FVector(Random, Random, Random));
+	float RandomX = FMath::Rand();
+	float RandomY = FMath::Rand();
+	float RandomZ = FMath::Rand();
+	SetActorLocation(FVector(RandomX, RandomY, RandomZ));
 }
 
 void AMyTest::Event()
@@ -44,6 +48,8 @@ AMyTest::AMyTest()
 // Called when the game starts or when spawned
 void AMyTest::BeginPlay()
 {
+	SetActorLocation(FVector(0.f, 50.f, 0.f));
+
 	for (int i = 1; i <= 10; i++) {
 		RandomTurn();
 		RandomMove();
@@ -51,6 +57,7 @@ void AMyTest::BeginPlay()
 		if(GEngine){ GEngine->AddOnScreenDebugMessage(-1, 60.f, FColor::White, FString::Printf(TEXT("X : %.2f, Y : %.2f, Z : %.2f (Reps : %d)"), GetActorLocation().X, GetActorLocation().Y, GetActorLocation().Z, i)); }
 		Event();
 	}
+
 	PrintCounts();
 }
 
